@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "report_records_sha256": "bc226db3de39748946f099afa10be23b7cab52be280422bfc3db2a474a1f293d",
+  "expected": {
+    "rules_macro_f1": 0.8121700879765397,
+    "lr_macro_f1": 0.7344086021505376,
+    "retrieval_hit_at_2": 1.0,
+    "blind_p_at_3": 0.8333333333333334,
+    "blind_macro_p_at_3": 0.48055555555555557,
+    "current_soft_p_at_3": 0.8166666666666667,
+    "without_lr_p_at_3": 0.7666666666666667,
+    "isolated_accuracy": 0.8,
+    "isolated_hit_at_2": 0.4
+  }
+}

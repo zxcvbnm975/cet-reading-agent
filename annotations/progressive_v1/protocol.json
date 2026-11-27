@@ -1,0 +1,30 @@
+{
+  "version": "progressive-development-v1",
+  "date": "2026-11-24",
+  "purpose": "Engineering corrections and development diagnostics, not a new independent final test",
+  "data": "Existing development_v2 only. No old holdout labels, predictions or pair judgments may enter fitting, selection or action extraction.",
+  "classifier": {
+    "methods": ["majority", "rules", "word_lr", "rules_fallback"],
+    "C": 1.0,
+    "feature": "stem",
+    "cv": "Existing same-paper and duplicate grouped training-only splits",
+    "metrics": ["macro_f1", "accuracy", "per_skill", "confusion_matrix"],
+    "deployment": "rules_fallback is a provisional, always-confirmed engineering preview, not a claim of superior classification. Keep all baseline results."
+  },
+  "retrieval": {
+    "methods": ["legacy", "scope_aware", "weighted_options"],
+    "option_weight": 0.25,
+    "deployment": "scope_aware correction; weighted options remains experimental unless supported by later independent evidence"
+  },
+  "recommendation": {
+    "methods": ["similarity", "legacy_deployed", "fallback_soft", "action_soft", "action_without_model"],
+    "operation_weight": 0.25,
+    "pools": ["validation queries against validation candidates", "validation queries against train candidates"],
+    "relevance": "AI same-skill equality is a diagnostic proxy only. Strict relevance requires independent blinded human pair review.",
+    "deployment": "Preserve soft ranking until strict human review supports a change; expose action methods as experiment candidates.",
+    "candidate_labels": "For scoring only; never pass candidate gold labels or action labels into ranking."
+  },
+  "confirmation": "All proposed classifications need human confirmation. No threshold search or claimed automatic coverage gain.",
+  "old_holdout": "100-question AI simulation was already inspected. Preserve its frozen files. Further optimization must be validated on a new independent test.",
+  "human_review_completed": false
+}

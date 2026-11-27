@@ -1,0 +1,7 @@
+# Versions already present and verified in this workspace, 2026-11-19.
+# Lock for the current pilot, not inherited from cet-practice.
+scikit-learn==1.9.0
+numpy==2.4.4
+scipy==1.17.1
+joblib==1.5.3
+

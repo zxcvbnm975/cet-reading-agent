@@ -1,0 +1,30 @@
+{
+  "classifier_config": {
+    "strategy": "rules",
+    "feature_mode": "stem",
+    "c": 1.0,
+    "explicit_rule_version": "explicit-reading-cues-v1"
+  },
+  "workflow_config": {
+    "version": "reading-progressive-guarded-v1",
+    "confirmation": {
+      "minimum_score": 0.6,
+      "minimum_gap": 0.15,
+      "always_confirm": true,
+      "abstain_on_rule_miss": true
+    },
+    "retrieval": {
+      "method": "word_overlap",
+      "query_mode": "stem_options",
+      "use_references": true,
+      "scope_aware": true
+    },
+    "recommendation": {
+      "method": "soft",
+      "skill_weight": 0.5,
+      "minimum_similarity": 0.1,
+      "minimum_score": 0.1,
+      "exclude_same_paper": true
+    }
+  }
+}

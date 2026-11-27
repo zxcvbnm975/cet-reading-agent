@@ -1,0 +1,22 @@
+{
+  "version": "optimization-v1",
+  "dataset": "data/private/development_v2/dataset_v2.json",
+  "development_holdout": "40 development queries; previously inspected; no independent generalization claim",
+  "classifier": {
+    "selection": "Training-only grouped CV mean macro F1, then minimum pooled recall across inference/main_idea/vocabulary, then fixed candidate order",
+    "fixed_c": 1,
+    "candidates": ["rules", "word_lr", "word_char_lr", "word_svc", "hybrid_best_learning"],
+    "character_ngrams": [3, 5],
+    "seed": 42,
+    "deployment_guard": "Retain legacy rules + word LR if selection is rules; deploy selected classifier otherwise only if its development Macro-F1 and each minority recall are at least rules and the candidate passes runtime verification"
+  },
+  "recommendation": {
+    "queries_and_candidates": "Frozen 40 development questions; same admissible cross-paper/duplicate group candidates for all methods",
+    "methods": ["similarity", "rules", "model", "combined"],
+    "ranking": "Equal skill and text weights for the three skill methods; combined skill score averages rule match and LR reference. All methods apply the same positive similarity minimum to mismatched-skill candidates",
+    "promotion": "Compare to operational v1 on the same pool; require no decrease in any minority P@3, overall P@3, or query coverage, and an increase in minority macro P@3 or returned-item precision. Rank eligible methods by minority macro P@3, returned precision, coverage, then listed order",
+    "relevance": "Provisional AI skill equality; independent recommendation-pair judgment pending",
+    "baseline": "Active v1 (soft_w0.5); v2 uses fixed pool and common minimum similarity 0.1 on rule-mismatched candidates"
+  },
+  "final": "No prediction or sizing decisions on the 100 frozen questions during optimization. Keep final evaluation separate and require completed human labels."
+}

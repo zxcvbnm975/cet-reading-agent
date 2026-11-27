@@ -1,0 +1,17 @@
+{
+  "question_ids": [
+    "demo-library-q1",
+    "demo-library-q2",
+    "demo-library-q3",
+    "demo-library-q4"
+  ],
+  "answers": {
+    "demo-library-q1": "A",
+    "demo-library-q2": "B",
+    "demo-library-q4": "D"
+  },
+  "revealed_before_submit": [
+    "demo-library-q4"
+  ]
+}
+
